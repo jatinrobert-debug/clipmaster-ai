@@ -1,1 +1,117 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClipMaster AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#0b1020;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:22px;
+  text-align:center;
+  border-bottom:1px solid #303c5a;
+}
+.logo{font-size:28px;font-weight:bold;color:#8293ff}
+main{max-width:750px;margin:35px auto;padding:18px}
+h1{text-align:center}
+p{color:#b5bfd5}
+.panel{
+  background:#151d33;
+  border:1px solid #303c5a;
+  border-radius:15px;
+  padding:22px;
+  margin-top:22px;
+}
+.upload{
+  border:2px dashed #7183bb;
+  border-radius:12px;
+  padding:30px 12px;
+  text-align:center;
+}
+button{
+  background:#6879ff;
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:14px 22px;
+  font-weight:bold;
+  font-size:15px;
+}
+video{width:100%;margin-top:20px}
+.center{text-align:center;margin-top:20px}
+#status{color:#aab3ca;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✂ ClipMaster AI</div>
+  <p>Turn long videos into short videos</p>
+</header>
+
+<main>
+  <h1>Create Shorts with AI</h1>
+  <p style="text-align:center">
+    Upload your video and discover highlights.
+  </p>
+
+  <section class="panel">
+    <h3>1. Upload your video</h3>
+    <div class="upload">
+      <h2>🎬</h2>
+      <p>Select your video</p>
+      <input type="file" id="videoFile" accept="video/*">
+    </div>
+
+    <video id="preview" controls hidden></video>
+
+    <div class="center">
+      <button id="analyze" disabled>Generate Clips</button>
+    </div>
+    <p id="status">Waiting for video upload...</p>
+  </section>
+
+  <section class="panel">
+    <h3>2. Your generated clips</h3>
+    <p>AI-generated clips will appear here.</p>
+    <div id="clips"></div>
+  </section>
+</main>
+
+<script>
+const fileInput=document.getElementById("videoFile");
+const preview=document.getElementById("preview");
+const analyze=document.getElementById("analyze");
+const status=document.getElementById("status");
+
+let videoURL="";
+
+fileInput.addEventListener("change",()=>{
+  const file=fileInput.files[0];
+  if(!file)return;
+
+  if(videoURL)URL.revokeObjectURL(videoURL);
+  videoURL=URL.createObjectURL(file);
+
+  preview.src=videoURL;
+  preview.hidden=false;
+  analyze.disabled=false;
+  status.textContent="Video uploaded successfully!";
+});
+
+analyze.addEventListener("click",()=>{
+  status.textContent=
+  "Video upload is working! AI clipping engine is coming in the next update.";
+});
+</script>
+
+</body>
+</html>
+
